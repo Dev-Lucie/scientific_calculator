@@ -1,0 +1,12 @@
+# Ignore Prototypes Folder if Placed Inside or Referenced
+Prototypes/
+../Prototypes/
+
+# Compiled object files and executables
+*.o
+*.obj
+*.exe
+*.out
+
+# Optional: ignore generated CSV history files
+data/history.csv
