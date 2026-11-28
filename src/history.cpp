@@ -59,7 +59,7 @@ bool parseCsvLine(const std::string& line, std::vector<std::string>& fields) {
     }
 
     if (inQuotes) {
-        return false; // Malformed unclosed quote
+        return false;
     }
 
     fields.push_back(current);
@@ -79,7 +79,7 @@ bool loadHistoryFromCsv(const std::string& filePath, std::vector<HistoryEntry>& 
     outEntries.clear();
 
     if (!fs::exists(filePath)) {
-        return true; // Missing file on first run is normal
+        return true;
     }
 
     std::ifstream in(filePath);
@@ -100,7 +100,7 @@ bool loadHistoryFromCsv(const std::string& filePath, std::vector<HistoryEntry>& 
         if (firstLine) {
             firstLine = false;
             if (cols.size() >= 3 && cols[0] == "mode" && cols[1] == "expression" && cols[2] == "result") {
-                continue; // Skip header row
+                continue;
             }
         }
         if (cols.size() >= 3) {

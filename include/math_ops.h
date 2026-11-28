@@ -18,6 +18,7 @@ CalcResult calcRoot(double radicand, int index);
 CalcResult calcLog(double argument, double base);
 CalcResult calcArithmeticSeries(double firstTerm, double commonDiff, int terms);
 CalcResult calcGeometricSeries(double firstTerm, double ratio, int terms);
+CalcResult calcGeometricSequence(double firstTerm, double ratio, int terms);
 CalcResult calcFactorial(int n);
 CalcResult calcPermutation(int n, int r);
 CalcResult calcCombination(int n, int r);

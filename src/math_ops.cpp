@@ -7,8 +7,6 @@
 
 namespace {
 
-constexpr double kPi = 3.14159265358979323846;
-
 std::string formatDouble(double v) {
     std::ostringstream oss;
     oss << std::setprecision(10) << v;
@@ -155,6 +153,34 @@ CalcResult calcGeometricSeries(double firstTerm, double ratio, int terms) {
     return makeDoubleResult(sum);
 }
 
+CalcResult calcGeometricSequence(double firstTerm, double ratio, int terms) {
+    if (terms <= 0) {
+        return makeError("Number of terms must be greater than 0.");
+    }
+    if (std::isnan(firstTerm) || std::isinf(firstTerm) || std::isnan(ratio) || std::isinf(ratio)) {
+        return makeError("Invalid sequence parameters.");
+    }
+
+    std::ostringstream oss;
+    double current = firstTerm;
+    for (int i = 0; i < terms; ++i) {
+        if (std::isnan(current) || std::isinf(current)) {
+            return makeError("Geometric sequence term overflowed.");
+        }
+        if (i > 0) {
+            oss << ", ";
+        }
+        oss << formatDouble(current);
+        current *= ratio;
+    }
+
+    CalcResult res;
+    res.ok = true;
+    res.value = (firstTerm * std::pow(ratio, terms - 1));
+    res.textValue = oss.str();
+    return res;
+}
+
 CalcResult calcFactorial(int n) {
     if (n < 0) {
         return makeError("Factorial is not defined for negative integers.");
@@ -193,7 +219,6 @@ CalcResult calcCombination(int n, int r) {
     long long acc = 1;
     for (int i = 1; i <= kMax; ++i) {
         long long numFactor = n - kMax + i;
-        // Cancel gcd first to minimize intermediate overflow
         long long x = acc;
         long long y = i;
         while (y != 0) {
@@ -219,8 +244,4 @@ std::string formatCalcResult(const CalcResult& res) {
         return "Error: " + res.error;
     }
     return res.textValue;
-}
-
-double piConstant() {
-    return kPi;
 }
